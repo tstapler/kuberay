@@ -2287,6 +2287,8 @@ func TestInitLivenessAndReadinessProbe(t *testing.T) {
 	assert.Contains(t, livenessCommand, ":8365", "Head pod liveness probe should use custom dashboard-port")
 	assert.Contains(t, readinessCommand, ":8266", "Head pod readiness probe should use custom dashboard-agent-listen-port")
 	assert.Contains(t, readinessCommand, ":8365", "Head pod readiness probe should use custom dashboard-port")
+	assert.NotContains(t, livenessCommand, "|", "Health probes should not create a pipeline")
+	assert.NotContains(t, readinessCommand, "|", "Health probes should not create a pipeline")
 
 	// Test 5: Test custom ports in rayStartParams for worker node
 	rayContainer.LivenessProbe = nil
